@@ -16,7 +16,8 @@ no GoreRunner assets, and no crossover with a GoreRunner install.
 ## Install / A/B test in Amethyst (Linux or Windows)
 
 1. Copy `mods/RedscriptBloodPort` into your Amethyst `mods` folder
-   (Linux: `~/Games/Amethyst/Cyberpunk 2077/mods/`). You can also zip the folder and install the zip.
+   (Linux: `~/Games/Amethyst/Cyberpunk 2077/mods/`), or install the ready zip
+   `dist/RedscriptBloodPort-0.1.0-mod.zip` (built locally, `dist/` is gitignored).
 2. In Amethyst, **disable the original GoreRunner mod** and its `####GoreRunner.archive`
    when testing this port — otherwise its effect overrides can mask the difference.
 3. Enable **Redscript Blood Port**. Requirements: RED4ext 1.31+, redscript 0.5.32+.
