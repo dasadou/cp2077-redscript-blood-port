@@ -1,0 +1,50 @@
+; Copy this file next to CP2077_Blood_PhysX.dll as blood.ini.
+; Native redscript/C++ blood system: droplets, real collision, decals, death pools.
+
+[debug]
+; One-shot RTTI dump (for development only).
+EnableProbe=0
+; Milestone 0: dump the game's live PxPhysics/PxScene pointers and vtable slots.
+; Reads PxGetPhysics from PhysX3_x64.dll; no hooks, no behavior change.
+EnablePhysXProbe=0
+; Milestone 1: initialize the PhysX extender over the game's live PhysX 3.
+EnablePhysXExt=0
+; One-shot create/move/destroy test of a dynamic sphere (development only).
+PhysXExtSelfTest=0
+; Add blood_bridge.reds to redscript compilation (damage/death hooks).
+EnableScriptHook=1
+; Use gameSpatialQueriesSystem raycasts instead of a flat ground plane.
+EnableWorld=1
+; Spawn blood decal effects: 0 = off, 1 = one per burst, 2 = one per landing.
+EnableEffects=1
+EffectMode=1
+; Keep newest N spawned effect instances; 0 releases them immediately.
+DecalCap=150
+; Minimum milliseconds between bursts from the same target (0 = off).
+HitCooldownMs=120
+; Ignore hits farther than this many metres from the player (0 = no limit).
+MaxHitRange=60
+; Death pools: uses the AABLUD-overridden puddle path when installed.
+DeathPoolCount=2
+DeathPoolCap=40
+DeathPoolLifetime=60
+DeathPoolPath=base\fx\characters\common\death\npc_blood_puddle.effect
+DeathWallPath=base\fx\characters\_damage\impacts\trail_splat1.effect
+; Landing decal effect path.
+EffectPath=base\fx\characters\common\dismemberment\impact_blood_small_trail_decal.effect
+; Impact mist and continuous wound effects (private-testing paths are fine here).
+ImpactEffectPath=base\fx\characters\common\dismemberment\impact_blood_squirt_guns.particle
+WoundEffectPath=base\fx\characters\common\dismemberment\impact_blood_squirt.particle
+WoundIntervalMs=90
+WoundDroplets=8
+WoundLifetime=30
+; Directional blood jets along the bullet path (entry + exit)
+EnableJet=1
+JetCount=24
+ExitJetCount=16
+JetSpeedMinCm=700
+JetSpeedMaxCm=1300
+JetRadiusMm=12
+ExitOffsetMm=220
+EntryJetEffectPath=
+ExitJetEffectPath=

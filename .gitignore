@@ -1,0 +1,15 @@
+build/
+build-*/
+CMakeFiles/
+*.user
+*.sln
+*.vcxproj*
+*.log
+*.tmp
+*.zip
+third_party/
+RTTI*/
+Cet2Reds/
+WolvenKit.*/
+.DS_Store
+__pycache__/
